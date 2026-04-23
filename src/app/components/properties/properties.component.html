@@ -1,0 +1,43 @@
+<aside class="side-properties" [style.width.px]="width" *ngIf="agent$ | async as a">
+    <div class="resizer-handle" (mousedown)="startResize($event)"></div>
+    <div class="prop-header">
+      <h3>Properties</h3>
+      <button class="close-prop" (click)="close()">×</button>
+    </div>
+  
+    <div class="prop-body">
+      <div class="input-group">
+        <label>Display Name</label>
+        <input type="text" [(ngModel)]="a.name">
+      </div>
+  
+      <div class="info-row">
+        <span>Type:</span>
+        <strong>{{ a.type }}</strong>
+      </div>
+  
+      <div class="connections-panel">
+        <div class="conn-section">
+          <label>Incoming From</label>
+          <div class="conn-list">
+            <div *ngFor="let node of getConnectedNodes(a.id).in" class="conn-pill"
+                 [style.border-left-color]="configs[node.type].color">
+              {{ node.name }}
+            </div>
+            <p *ngIf="getConnectedNodes(a.id).in.length === 0" class="no-data" style="color: #94a3b8; font-size: 12px;">No incoming links</p>
+          </div>
+        </div>
+  
+        <div class="conn-section" style="margin-top: 15px;">
+          <label>Outgoing To</label>
+          <div class="conn-list">
+            <div *ngFor="let node of getConnectedNodes(a.id).out" class="conn-pill"
+                 [style.border-left-color]="configs[node.type].color">
+              {{ node.name }}
+            </div>
+            <p *ngIf="getConnectedNodes(a.id).out.length === 0" class="no-data" style="color: #94a3b8; font-size: 12px;">No outgoing links</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>

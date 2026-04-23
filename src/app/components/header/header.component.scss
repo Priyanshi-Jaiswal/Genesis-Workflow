@@ -1,0 +1,418 @@
+// // .left {
+// //     display: flex;
+// //     flex-direction: row;
+// //     align-items: center;
+// // }
+
+// // .hamburger {
+// //     margin: 0 1vh;
+// //     margin-top: 1vh;
+// // }
+
+// // img {
+// //     margin-top: .7rem;
+// //     height: 2rem;
+// //     width: 2.5rem;
+// // }
+
+// .top-header {
+//     height: 10vh;
+//     background: #0f172a;
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+//     padding: 0 30px;
+//     color: white;
+//     flex-shrink: 0;
+//     z-index: 100;
+
+//     .left {
+//         display: flex;
+//         flex-direction: row;
+//         align-items: center;
+//     }
+    
+//     .hamburger {
+//         margin: 0 1vh;
+//         margin-top: 1vh;
+//     }
+    
+//     img {
+//         margin-top: .7rem;
+//         height: 2rem;
+//         width: 2.5rem;
+//     }
+
+//     .brand span {
+//       color: #38bdf8;
+//       font-weight: 800;
+//     }
+//     nav button {
+//       background: none;
+//       border: none;
+//       color: #94a3b8;
+//       padding: 18px 15px;
+//       cursor: pointer;
+//       font-weight: 600;
+//       &.active {
+//         color: white;
+//         border-bottom: 2px solid #38bdf8;
+//       }
+//     }
+//   }
+
+// .header-actions {
+//     display: flex; gap: 12px;
+//     .btn-clear {
+//       background: #475569; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer;
+//     }
+//     .btn-save {
+//       background: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;
+//     }
+//   }
+
+
+
+
+
+
+
+
+// .top-header {
+//     height: 9vh;
+//     min-height: 60px;
+//     background: var(--bg-header, #0f172a);
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+//     padding: 0 30px;
+//     color: var(--text-main, white);
+//     border-bottom: 1px solid var(--border-color, #334155);
+//     flex-shrink: 0;
+//     z-index: 100;
+//     transition: background 0.3s ease;
+//   }
+  
+//   /* Dividing the header into 3 equal parts perfectly centers the middle nav */
+//   .left, .center, .right {
+//     display: flex;
+//     align-items: center;
+//     flex: 1; 
+//   }
+  
+//   /* LEFT SECTION */
+//   .left {
+//     justify-content: flex-start;
+//     gap: 16px; /* Replaces messy margins */
+  
+//     .img {
+//         display: flex;
+//         align-items: center;
+//         img {
+//             height: 3rem;
+//             width: auto;
+//         }
+//     }
+  
+//     h6 {
+//         margin: 0;
+//         font-size: 2rem;
+//         // font-weight: 00;
+//         letter-spacing: 0.5px;
+//     }
+//   }
+  
+//   /* CENTER SECTION */
+//   .center {
+//     justify-content: center;
+  
+//     button {
+//         background: none;
+//         border: none;
+//         color: var(--text-muted, #94a3b8);
+//         padding: 10px 20px;
+//         cursor: pointer;
+//         // font-weight: 600;
+//         font-size: 1.25rem; /* Increased font size so it is easily readable */
+//         transition: color 0.2s;
+  
+//         &:hover {
+//             color: var(--text-main, white);
+//         }
+  
+//         &.active {
+//             color: var(--text-main, white);
+//             border-bottom: 2px solid var(--primary-color, #38bdf8);
+//         }
+//     }
+//   }
+  
+//   /* RIGHT SECTION */
+//   .right {
+//     justify-content: flex-end;
+//     gap: 16px;
+//   }
+
+//   mat-icon {
+    
+//   }
+  
+//   /* ICON STYLES */
+//   .icon-btn {
+//     background: transparent;
+//     border: none;
+//     color: var(--text-muted, #94a3b8);
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     padding: 4px;
+//     border-radius: 50%;
+//     cursor: pointer;
+//     transition: background 0.2s;
+  
+//     &:hover {
+//         background: rgba(148, 163, 184, 0.1);
+//         color: var(--text-main, white);
+//     }
+//   }
+  
+//   .circle-btn {
+//     background: rgba(148, 163, 184, 0.1);
+//     border: 1px solid rgba(148, 163, 184, 0.2);
+//     color: var(--text-muted, #94a3b8);
+//     width: 55px;
+//     height: 55px;
+//     border-radius: 50%;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     cursor: pointer;
+//     transition: all 0.2s;
+  
+//     &:hover {
+//         background: rgba(148, 163, 184, 0.2);
+//         color: var(--text-main, white);
+//     }
+//   }
+
+//   .theme-icon-btn {
+//     background: rgba(255, 255, 255, 0.1);
+//     border: 1px solid rgba(255, 255, 255, 0.1);
+//     color: #ffffff;
+//     width: 40px;
+//     height: 40px;
+//     border-radius: 50%;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     cursor: pointer;
+//     font-size: 1.2rem;
+//     transition: all 0.3s ease;
+
+//     &:hover {
+//         background: rgba(255, 255, 255, 0.2);
+//         transform: rotate(15deg);
+//         color: #ffd700;
+//         /* Subtle gold tint on hover for sun/moon */
+//     }
+// }
+
+
+
+
+
+
+
+.app-header {
+  height: 65px; // Slightly shorter for a sleeker look
+  background: var(--bg-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
+
+  .section {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    flex: 1;
+
+    &.center {
+      flex: 2;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    &.right {
+      justify-content: flex-end;
+      gap: 15px;
+    }
+  }
+}
+
+/* BRANDING ALIGNMENT */
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 10px;
+
+  .header-logo {
+    height: 32px; // Fixed height to prevent "big image" issue
+    width: auto;
+    object-fit: contain;
+  }
+
+  .brand-name {
+    margin-top: 5px;
+    font-size: 1.75rem;
+    // font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+  }
+}
+
+/* NAVIGATION */
+.nav-button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 15px;
+  height: 100%;
+  position: relative;
+  transition: all 0.2s;
+
+  &:hover {
+    color: white;
+  }
+
+  &.active {
+    color: white;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary-color);
+      border-radius: 2px 2px 0 0;
+    }
+  }
+}
+
+
+.theme-icon-btn, .profile-toggle {
+  i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white; /* Force white color in the dark header */
+    line-height: 1;
+  }
+  
+  &:hover i {
+    color: var(--primary-color);
+  }
+}
+
+/* Specific fix for the theme icon tint */
+.theme-icon-btn:hover i.bi-sun-fill {
+  color: #fbbf24; // Nice yellow for the sun
+}
+
+/* ICONS & BUTTONS */
+.icon-btn, .theme-icon-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.theme-icon-btn i {
+  font-size: 1.2rem;
+}
+
+.profile-toggle {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* DROPDOWN */
+.user-actions {
+  position: relative;
+  padding: 10px 0;
+  &:hover .dropdown-3d {
+    display: block;
+    animation: slideDown 0.2s ease-out forwards;
+  }
+}
+
+.dropdown-3d {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 55px;
+  width: 220px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+
+  .user-info-block {
+    padding: 4px 8px;
+    .user-name { display: block; font-weight: 700; font-size: 0.9rem; }
+    .login-time { font-size: 0.7rem; color: var(--text-muted); }
+  }
+
+  .sep-line { border: 0; border-top: 1px solid var(--border-color); margin: 8px 0; }
+
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    &:hover { background: var(--btn-hover); color: var(--primary-color); }
+    &.logout-btn { color: #ef4444; i { color: #ef4444; } }
+  }
+}
+
+@keyframes slideDown { 
+  from { opacity: 0; transform: translateY(10px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}

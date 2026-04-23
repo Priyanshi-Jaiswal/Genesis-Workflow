@@ -1,0 +1,139 @@
+// :host {
+//     display: block;
+//     height: 100%;
+// }
+
+// .side-builder {
+//     width: 350px;
+//     height: 100%;
+//     /* Forces the background color to the bottom */
+//     box-sizing: border-box;
+//     /* Prevents padding from pushing it off screen */
+//     // background: #1e293b;
+//     // color: white;
+//     padding: 20px 15px;
+//     // border-right: 1px solid #334155;
+//     background: var(--bg-sidebar);
+//     color: var(--text-main);
+//     border-right: 1px solid var(--border-color);
+
+//     .label {
+//         font-size: 12px;
+//         color: #94a3b8;
+//         margin-bottom: 20px;
+//         font-weight: bold;
+//     }
+
+//     .comp-item {
+//         // background: #334155;
+//         background: var(--bg-card); border: 1px solid var(--border-color);
+//         padding: 12px;
+//         margin-bottom: 8px;
+//         border-radius: 6px;
+//         display: flex;
+//         align-items: center;
+//         cursor: pointer;
+
+//         &:hover {
+//             background: #475569;
+//         }
+
+//         .dot {
+//             width: 4px;
+//             height: 16px;
+//             margin-right: 12px;
+//             border-radius: 2px;
+//         }
+//     }
+// }
+
+
+
+
+
+:host {
+    display: block;
+    height: 100%;
+  }
+  
+  .side-builder {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 15px; // Increased top padding
+    overflow-y: auto;
+    box-sizing: border-box;
+  
+    .category-section {
+      margin-bottom: 30px; // Spacing between the end of one list and the next header
+      display: flex;
+      flex-direction: column;
+  
+      .category-label {
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: var(--text-muted);
+        margin-bottom: 15px; // Space between "Agents" label and the first item
+        padding-left: 5px;
+        font-weight: 700;
+        opacity: 0.8;
+      }
+    }
+  
+    .comp-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px; // More internal padding for a "chunkier" feel
+      margin-bottom: 10px; // THIS FIXES THE STICKING: Space between items
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 18px;
+      color: var(--text-main);
+  
+      &:last-child {
+        margin-bottom: 0; // Remove margin for the last item in a section
+      }
+  
+      &:hover {
+        background: var(--btn-hover);
+        border-color: var(--primary-color);
+        transform: translateX(5px); // Smooth nudge on hover
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+  
+      .dot {
+        width: 4px;
+        height: 20px; // Slightly taller dot
+        border-radius: 2px;
+        margin-right: 12px;
+      }
+  
+      .item-icon {
+        margin-right: 10px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+      }
+  
+      .item-name {
+        // font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+  
+  /* Optional: Custom scrollbar for a cleaner look */
+  .side-builder::-webkit-scrollbar {
+    width: 5px;
+  }
+  .side-builder::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+  }

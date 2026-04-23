@@ -1,0 +1,79 @@
+<!-- <main class="canvas-workspace" id="canvas-root" (click)="deselect()">
+    <svg class="svg-layer">
+      <ng-container *ngFor="let conn of connections$ | async">
+        <path [attr.d]="generateStepPath(conn)" class="step-line" />
+        <g class="del-handle" (click)="deleteConnection(conn.id, $event)">
+          <circle [attr.cx]="getMidX(conn)" [attr.cy]="getMidY(conn)" r="10" fill="#ef4444" />
+          <text [attr.x]="getMidX(conn)" [attr.y]="getMidY(conn) + 4" text-anchor="middle" fill="white" font-size="12">×</text>
+        </g>
+      </ng-container>
+    </svg>
+  
+    <div *ngFor="let agent of agents$ | async"
+         class="node-card"
+         [class.active-node]="(selectedAgent$ | async)?.id === agent.id"
+         cdkDrag
+         [style.left.px]="agent.x" [style.top.px]="agent.y"
+         (click)="selectAgent(agent, $event)"
+         (cdkDragEnded)="onDragEnded($event, agent)">
+      <div class="node-top" [style.background]="configs[agent.type].color">
+        <span>{{ agent.name }}</span>
+        <button class="node-del" (click)="deleteAgent(agent.id)">×</button>
+      </div>
+      <div class="node-mid">
+        <div class="port pin" (click)="handlePortClick(agent.id, 'in', $event)"></div>
+        <span class="action-txt">Action Logic</span>
+        <div class="port pout" (click)="handlePortClick(agent.id, 'out', $event)"></div>
+      </div>
+    </div>
+  </main> -->
+
+
+
+
+
+
+  <div class="canvas-container" (wheel)="onWheel($event)" (click)="deselect()">
+  
+    <div class="zoom-layer" [style.transform]="'scale(' + zoomLevel + ')'">
+      
+      <svg class="svg-connections">
+        <ng-container *ngFor="let conn of connections$ | async">
+          <path [attr.d]="generateStepPath(conn)" class="connector-line" />
+          
+          <g class="conn-delete-handle" (click)="deleteConnection(conn.id, $event)">
+            <circle [attr.cx]="getMidX(conn)" [attr.cy]="getMidY(conn)" r="10" />
+            <text [attr.x]="getMidX(conn)" [attr.y]="getMidY(conn) + 4">×</text>
+          </g>
+        </ng-container>
+      </svg>
+  
+      <div *ngFor="let agent of agents$ | async"
+           class="agent-node"
+           [class.is-selected]="(selectedAgent$ | async)?.id === agent.id"
+           cdkDrag
+           [style.left.px]="agent.x" 
+           [style.top.px]="agent.y"
+           (click)="selectAgent(agent, $event)"
+           (cdkDragEnded)="onDragEnded($event, agent)">
+        
+        <div class="node-header" [style.background]="configs[agent.type].color">
+          <!-- <span class="type-icon">{{ configs[agent.type].icon }}</span> -->
+          <span class="node-title">{{ agent.name }}</span>
+          <button class="node-close" (click)="deleteAgent(agent.id, $event)">×</button>
+        </div>
+  
+        <div class="node-body">
+          <div class="port port-in" (click)="handlePortClick(agent.id, 'in', $event)"></div>
+          <span class="action-label">Action Logic</span>
+          <div class="port port-out" [class.active-port]="sourceId === agent.id" 
+               (click)="handlePortClick(agent.id, 'out', $event)"></div>
+        </div>
+      </div>
+  
+    </div>
+  
+    <div class="zoom-badge" (click)="resetZoom()">
+      {{ (zoomLevel * 100) | number:'1.0-0' }}%
+    </div>
+  </div>

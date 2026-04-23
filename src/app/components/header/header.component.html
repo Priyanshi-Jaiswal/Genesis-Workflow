@@ -1,0 +1,107 @@
+<!-- <header class="top-header">
+    <div class="brand">WORKFLOW<span> PRO</span></div>
+
+    <div class="left">
+        <div class="hamburger mat-button" (click)="toggle()">
+          <mat-icon>menu</mat-icon>
+        </div>
+        <div class="img">
+          <img src="assets/Cognizant_white_logo_icon.png" alt="">
+        </div>
+        <h6>SDLC.ai 2.0</h6>
+      </div>
+    <nav>
+      <button (click)="changeView('builder')" [class.active]="currentView === 'builder'">Builder</button>
+      <button (click)="changeView('gallery')" [class.active]="currentView === 'gallery'">
+        Gallery ({{ (workflows$ | async)?.length || 0 }})
+      </button>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-clear" (click)="onClear()" *ngIf="currentView === 'builder' && (agents$ | async)?.length! > 0">
+        Clear Canvas
+      </button>
+      <button class="btn-save" (click)="onSave()" *ngIf="currentView === 'builder'">
+        💾 Save Workflow
+      </button>
+    </div>
+  </header> -->
+
+
+
+  <!-- <header class="top-header">
+  
+    <div class="left">
+        <button class="hamburger icon-btn" (click)="toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <div class="img">
+          <img src="assets/Cognizant_white_logo_icon.png" alt="Logo">
+        </div>
+        <h6>GENESIS</h6>
+    </div>
+  
+    <nav class="center">
+      <button (click)="changeView('builder')" [class.active]="currentView === 'builder'">Builder</button>
+      <button (click)="changeView('gallery')" [class.active]="currentView === 'gallery'">
+        Gallery ({{ (workflows$ | async)?.length || 0 }})
+      </button>
+    </nav>
+  
+    <div class="right">
+      <button class="theme-icon-btn" (click)="onThemeClick()" title="Toggle Theme">
+        <mat-icon>{{ isDarkMode ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill' }}</mat-icon>
+      </button>
+      <button class="circle-btn user-btn" title="Profile">
+        <mat-icon>person</mat-icon>
+      </button>
+    </div>
+  
+  </header> -->
+
+
+
+
+
+  
+  <header class="app-header">
+  
+    <div class="section left">
+      <button class="icon-btn" (click)="toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <div class="brand-container">
+        <img src="assets/Cognizant_white_logo_icon.png" alt="Genesis Logo" class="header-logo">
+        <span class="brand-name">GENESIS</span>
+      </div>
+    </div>
+  
+    <nav class="section center">
+      <button (click)="changeView('builder')" [class.active]="currentView === 'builder'" class="nav-button">Builder</button>
+      <button (click)="changeView('gallery')" [class.active]="currentView === 'gallery'" class="nav-button">
+        Gallery ({{ (workflows$ | async)?.length || 0 }})
+      </button>
+    </nav>
+  
+    <div class="section right">
+      <button class="profile-toggle" (click)="onThemeClick()" title="Toggle Theme">
+        <i class="bi" [ngClass]="isDarkMode ? 'bi-sun-fill' : 'bi-moon-stars-fill'"></i>
+      </button>
+  
+      <div class="user-actions">
+        <div class="profile-toggle">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <div class="dropdown-3d">
+          <div class="user-info-block">
+            <span class="user-name">{{ user }}</span>
+            <span class="login-time">{{ loginDateTime }}</span>
+          </div>
+          <hr class="sep-line">
+          
+          <a class="action-item logout-btn" (click)="logout()">
+            <i class="bi bi-power"></i> Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>

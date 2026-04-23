@@ -1,0 +1,32 @@
+<div class="gallery-view">
+  <div class="gallery-grid">
+    
+    <div class="empty-state" *ngIf="(workflows$ | async)?.length === 0">
+      <p>No projects found. Create your first workflow in the Builder!</p>
+    </div>
+
+    <div *ngFor="let wf of workflows$ | async" class="wf-card">
+      <div class="card-header">
+        <div class="title-row">
+          <h3 class="wf-name">{{ wf.name }}</h3>
+          <div class="header-btns">
+            <button class="btn-action rename" (click)="rename(wf, $event)" title="Rename">
+              <i class="bi bi-pencil-fill"></i>
+            </button>
+            <button class="btn-action delete" (click)="delete(wf.id, $event)" title="Delete Permanently">
+              <i class="bi bi-trash3-fill"></i>
+            </button>
+          </div>
+        </div>
+        <div class="last-active">Last active: {{ wf.date | date:'MMM d, y, h:mm:ss a' }}</div>
+      </div>
+
+      <div class="card-stats">
+        <p>Agents: {{ wf.agents.length }} | Links: {{ wf.connections.length }}</p>
+      </div>
+
+      <button class="btn-open-wf" (click)="open(wf)">Open Project</button>
+    </div>
+    
+  </div>
+</div>

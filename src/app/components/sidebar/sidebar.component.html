@@ -1,0 +1,10 @@
+<aside class="side-builder">
+  <div *ngFor="let cat of categories" class="category-section">
+    <div class="category-label">{{ cat.name }}</div>
+    <div *ngFor="let type of cat.items" class="comp-item" (click)="addAgent(type)">
+      <span class="dot" [style.background]="configs[type].color"></span>
+      <!-- <span class="item-icon">{{ configs[type].icon }}</span> -->
+      <span class="item-name">{{ type }}</span>
+    </div>
+  </div>
+</aside>

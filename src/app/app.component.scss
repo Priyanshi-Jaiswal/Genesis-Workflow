@@ -1,0 +1,76 @@
+// .main-layout {
+//     display: flex;
+//     flex-direction: column;
+//     height: 100vh;
+//     width: 100vw;
+//     overflow: hidden;
+//     background-color: #f1f5f9;
+//   }
+  
+//   .content-body {
+//     display: flex;
+//     flex: 1;
+//     overflow: hidden;
+//     align-items: stretch; /* CRITICAL: Forces children to stretch to the bottom */
+  
+//     app-sidebar { display: flex; height: 100%; flex-shrink: 0; }
+//     app-canvas { display: flex; flex: 1; height: 100%; }
+//     app-properties { display: flex; height: 100%; flex-shrink: 0; z-index: 101; }
+//   }
+  
+//   .gallery-container {
+//     flex: 1;
+//     overflow-y: auto;
+//     background: #f1f5f9;
+//   }
+
+
+
+
+
+.main-layout {
+    display: flex; flex-direction: column; height: 100vh; width: 100vw; overflow: hidden;
+  }
+  .content-body {
+    display: flex; flex: 1; overflow: hidden; align-items: stretch; background: var(--bg-main);
+  }
+  app-sidebar {
+    display: flex; height: 100%; flex-shrink: 0;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth collapse animation */
+    width: 17vw;
+    overflow: hidden;
+    &.collapsed { width: 0; border-right: none; }
+  }
+  .canvas-wrapper {
+    display: flex; flex: 1; height: 100%; position: relative;
+  }
+  app-canvas { display: flex; flex: 1; height: 100%; }
+  app-properties { display: flex; height: 100%; flex-shrink: 0; z-index: 101; }
+  
+  // .floating-toolbar {
+  //   position: absolute; top: 20px; right: 20px; z-index: 100;
+  //   display: flex; gap: 10px;
+  //   background: var(--bg-card); padding: 8px; border-radius: 8px;
+  //   box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
+    
+
+    // .btn-action {
+    //   padding: 8px 16px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    //   &.primary { background: var(--primary-color); color: #0f172a; }
+    //   &.danger { background: transparent; color: #ef4444; border: 1px solid #ef4444; }
+    //   &.danger:hover { background: #fee2e2; }
+    // }
+
+    .floating-toolbar {
+      position: absolute; top: 20px; right: 20px; z-index: 100;
+      display: flex; gap: 12px;
+      
+      .toolbar-btn {
+        display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+        border-radius: 8px; border: none; font-weight: 600; cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        
+        &.save { background: var(--primary-color); color: white; }
+        &.clear { background: var(--bg-card); color: #ef4444; border: 1px solid #ef4444; }
+      }
+    }
